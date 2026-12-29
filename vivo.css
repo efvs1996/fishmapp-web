@@ -1,0 +1,109 @@
+/* Lo que la página hace viva: capas, controles y anchos intermedios. El diseño está en estilo.css */
+html{scroll-behavior:smooth}
+picture{display:contents}
+source{display:none}
+img{height:auto}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.btn{font-weight:600;font-size:max(12px,calc(16*var(--u)));line-height:1.5;background:var(--navy);color:#fff}
+.w button.btn{background:var(--teal)}
+#llegar{width:100%}
+.semana button.btn{background:var(--mint);color:var(--navy)}
+button.btn.linea{background:none;border:1.5px solid #9fb0ae;color:var(--navy)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.fin :focus-visible,.bajada .guia :focus-visible{outline-color:#fff}
+
+.agua{position:absolute;left:0;top:0;width:100%;pointer-events:none;opacity:0;transition:opacity .6s}
+.agua.lista{opacity:1}
+.fin>.agua{z-index:0}
+.fin-txt,.fin footer{z-index:1}
+
+.nado{display:block;position:relative;will-change:transform}
+.pez .nado{width:fit-content}
+.lamina .nado{max-width:100%}
+.nado canvas{position:absolute;pointer-events:none}
+.nado.viva img{opacity:0}
+.pez-hero{position:absolute}
+.pez-hero img{width:100%;height:auto;-webkit-user-drag:none;user-select:none}
+.pez-hero{cursor:grab;touch-action:pan-y}
+.pez-hero:active{cursor:grabbing}
+.sedal{pointer-events:none;overflow:visible}
+
+.links a{position:relative;padding:.5em 0}
+.links a::after{content:'';position:absolute;left:0;right:0;bottom:.25em;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.btn,.get a{transition:transform .25s cubic-bezier(.2,.7,.2,1),background-color .2s,color .2s,box-shadow .25s}
+.get a{display:block;border-radius:8px}
+footer nav a{text-underline-offset:.25em}
+@media(hover:hover){
+.links a:hover::after{transform:scaleX(1)}
+.nav .btn:hover{background:var(--teal)}
+button.btn:hover,.nav .btn:hover,.get a:hover{transform:translateY(-2px)}
+.get a:hover{box-shadow:0 10px 24px -8px #0b2239a0}
+button.btn.linea:hover{border-color:var(--navy)}
+footer nav a:hover{text-decoration:underline}
+.op:not(.si):hover{border-color:var(--teal)}
+}
+.btn:active,.get a:active{transform:scale(.97)!important}
+
+#seguir{min-width:calc(96*var(--u))}
+#seguir[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+#votar[aria-pressed=true]{background:#fff}
+#gusta{display:flex;gap:calc(8*var(--u));align-items:center;line-height:1.5}
+#gusta em{font-style:normal}
+#gusta svg path{transition:fill .2s}
+#gusta[aria-pressed=true]{color:var(--navy);font-weight:600}
+.late{animation:late .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes late{30%{transform:scale(1.45) rotate(-8deg)}60%{transform:scale(.9)}}
+
+.op{cursor:pointer;transition:background-color .25s,border-color .25s}
+.op,.op.si{border:2.5px solid var(--line);padding:calc(25*var(--u))}
+.op:not(.si){box-shadow:inset 0 0 0 1px var(--card);border-width:1.5px;padding:calc(26*var(--u))}
+.op.si{border-color:var(--teal);padding:calc(26*var(--u))}
+.sw{position:relative;transition:background-color .25s}
+.sw::before{content:'';position:absolute;inset:-8px}
+.sw i{transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.sw[aria-checked=true]{background:var(--teal)}
+.sw[aria-checked=true] i{transform:translateX(calc(24*var(--u)))}
+.ruta{transition:opacity .25s}
+.ruta.no{opacity:.5}
+.ruta.no .sw{cursor:not-allowed}
+
+.marca{transition:box-shadow .3s}
+.marca.ve{box-shadow:0 0 0 calc(6*var(--u)) #ffffffb0}
+.lista li{cursor:default}
+.lista svg{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.lista li.ve svg{transform:scale(1.25)}
+.w{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.w.ve{transform:translateY(-6px)}
+.veda{animation:veda 1.6s linear infinite}
+@keyframes veda{to{stroke-dashoffset:-26}}
+.nicho{perspective:600px;overflow:hidden}
+.nicho img{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.esc i{transform-origin:50% 100%}
+
+/* celular y tableta de pie: la escena crece con la pantalla (--e), la letra solo hasta donde se lee bien (--t) */
+@media(max-width:899px){
+.bajada{--u:var(--e);--cm:calc(1.02*var(--e))}
+.carta,.golfo,.fin{--u:var(--e)}
+.nav,.hero-txt,.guia-cab,.pez div,.datos,.ficha-hero>*,.fin-txt,.fin footer{--u:var(--txt)}
+.op.si,.op:not(.si){padding:calc(18*var(--u))}
+}
+@media(min-width:508px) and (max-width:899px){
+.guia{height:calc(2693*var(--e));display:flex;flex-direction:column;justify-content:space-between}
+.banco{flex:1;justify-content:space-evenly}
+.widgets{margin-left:auto;margin-right:auto}
+.salida-txt{width:calc(100% - 2*var(--m))}
+.mapa-txt,.mapa-txt .lead,.lista{width:auto}
+.semana img{margin:0 auto}
+.hero-txt,.guia-cab{--u:min(var(--e),1.75px)}
+.carta .pin{scale:.75;transform-origin:0 50%}
+.golfo .marca{scale:.75}
+}
+@media(max-width:350px){.get p{white-space:normal}.quien{flex-wrap:nowrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.veda,.late{animation:none}.btn,.get a,.sw i,.w,.nicho img{transition:none}}
+.cifras{gap:1px}
+/* fondo de espera (lo escribe herramientas/aligerar.py) */
+.scene.solo-pc{background:linear-gradient(#f0e3ca,#d9c099,#dfb687,#85bcaa,#54aea9,#479b9d,#39858f,#2c7382,#226377,#1b536d,#184c67,#154663,#123f5e,#0e3859,#0c385a,#193e5f,#6f7675,#8d9175)}
+.scene.solo-cel{background:linear-gradient(#fdf0da,#fceacf,#fcdeb6,#e3ba87,#b2b494,#61bcb2,#59b1ab,#4fa4a3,#459599,#3b8690,#337b88,#2a6f80,#236478,#1d5970,#18506a,#154b67,#134764,#134461,#11405e,#0f3b5a,#0d3758,#0b385a,#0a395c,#0b3d60,#1b5171,#7c827f,#8e9476)}
+.fin>img.solo-pc{background:linear-gradient(#353e4a,#424b58,#414d60,#374761,#304567,#33445f,#39465b,#444e5f,#414c5c)}
+.fin>img.solo-cel{background:linear-gradient(#0e253f,#192d49,#323e54,#545864,#44526a,#2f4466,#2d3d55,#4b5362,#475160)}
+/* fin */
