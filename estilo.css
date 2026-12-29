@@ -5,6 +5,7 @@
 :root{--navy:#0b2239;--ink2:#42586c;--paper:#eef2f0;--card:#fbfcfb;--line:#c9d4cf;--teal:#086f64;--mint:#33d6b8;--sun:#f58a2c;--cream:#fdf3e0;--mar:#1d5fae;--rio:#0f6b4f;--est:#8f551f;--cm:calc(2.7*var(--u));--m:calc(120*var(--u))}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
+html,body{overscroll-behavior-y:none}
 body{font-family:'Instrument Sans',sans-serif;color:var(--navy);background:var(--paper);font-size:max(12px,calc(18*var(--u)));line-height:1.5;overflow-x:hidden}
 img,svg{display:block}
 p{text-wrap:pretty}
