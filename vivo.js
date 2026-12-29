@@ -209,7 +209,7 @@ class Escena {
     if (this.lento > 40 && this.escala > .5) { this.escala *= .8; this.lento = 0; }
     const { gl, cv, c, pr } = this, L = c.lado, k = ancho / L[0], H = L[1] * k, r = this.caja.getBoundingClientRect(), y0 = r.top + (c.y || 0) * k;
     const vh = innerHeight, alto = Math.round(Math.min(H, vh + 240)), top = Math.round(clamp(-y0 - 120, 0, H - alto));
-    const px = Math.min(devicePixelRatio || 1, 3) * this.escala, W = Math.round(ancho * px), A = Math.round(alto * px);
+    const px = dpr * this.escala, W = Math.round(ancho * px), A = Math.round(alto * px);
     if (cv.width !== W || cv.height !== A) { cv.width = W; cv.height = A; cv.style.height = alto + 'px'; }
     cv.style.transform = `translateY(${top + (c.y || 0) * k}px)`;
     gl.viewport(0, 0, W, A); gl.useProgram(pr.p);
