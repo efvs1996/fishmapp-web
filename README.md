@@ -2,6 +2,8 @@
 
 Página de presentación de FishMapp, la app del pescador en Costa Rica. Es HTML, CSS y JavaScript sin dependencias ni paso de compilación.
 
+Publicada en https://fishmapp-web.vercel.app. Cada cambio en `main` se publica solo.
+
 ## Abrirla en local
 
 Desde la carpeta del proyecto:
