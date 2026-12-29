@@ -9,7 +9,7 @@ let ancho = 0, dpr = 1;
 const alMedir = [];
 function medir() {
   const w = raiz.clientWidth;
-  dpr = Math.min(devicePixelRatio || 1, 2);
+  dpr = Math.min(devicePixelRatio || 1, 3);
   if (w !== ancho) { ancho = w; raiz.style.setProperty('--vw', w + 'px'); }
   alMedir.forEach(f => f());
 }
