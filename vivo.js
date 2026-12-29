@@ -209,7 +209,7 @@ class Escena {
     if (this.lento > 40 && this.escala > .5) { this.escala *= .8; this.lento = 0; }
     const { gl, cv, c, pr } = this, L = c.lado, k = ancho / L[0], H = L[1] * k, r = this.caja.getBoundingClientRect(), y0 = r.top + (c.y || 0) * k;
     const vh = innerHeight, alto = Math.round(Math.min(H, vh + 240)), top = Math.round(clamp(-y0 - 120, 0, H - alto));
-    const px = Math.min(dpr, 1.75) * this.escala, W = Math.round(ancho * px), A = Math.round(alto * px);
+    const px = Math.min(devicePixelRatio || 1, 3) * this.escala, W = Math.round(ancho * px), A = Math.round(alto * px);
     if (cv.width !== W || cv.height !== A) { cv.width = W; cv.height = A; cv.style.height = alto + 'px'; }
     cv.style.transform = `translateY(${top + (c.y || 0) * k}px)`;
     gl.viewport(0, 0, W, A); gl.useProgram(pr.p);
@@ -319,7 +319,7 @@ if (!quieto) {
   });
   const noche = o => ({ ...o, nom: ['T0'], pasa(gl, u) { gl.uniform2fv(u('uFar'), o.farol); gl.uniform3fv(u('uLuna'), o.luna); } });
   new Escena(fin, $('.fin-txt'), NOCHE, {
-    pc: noche({ lado: [1440, 580], s: 1, mar: 364, fotos: '.fin>img.solo-pc', tex: ['noche-pc'], lancha: [1070, 340, 300, 150], farol: [1219, 268], luna: [841, 130, 34] }),
+    pc: noche({ lado: [1440, 580], s: 1, mar: 364, fotos: '.fin img.solo-pc', tex: ['noche-pc'], lancha: [1070, 340, 300, 150], farol: [1219, 268], luna: [841, 130, 34] }),
     cel: noche({ lado: [390, 640], y: -60, s: .55, mar: 455, fotos: '.fin>img.solo-cel', tex: ['noche-cel'], lancha: [240, 440, 160, 82], farol: [328.5, 397], luna: [0, 0, 0] })
   });
 }

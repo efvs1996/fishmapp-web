@@ -104,6 +104,6 @@ footer nav a:hover{text-decoration:underline}
 /* fondo de espera (lo escribe herramientas/aligerar.py) */
 .scene.solo-pc{background:linear-gradient(#f0e3ca,#d9c099,#dfb687,#85bcaa,#54aea9,#479b9d,#39858f,#2c7382,#226377,#1b536d,#184c67,#154663,#123f5e,#0e3859,#0c385a,#193e5f,#6f7675,#8d9175)}
 .scene.solo-cel{background:linear-gradient(#fdf0da,#fceacf,#fcdeb6,#e3ba87,#b2b494,#61bcb2,#59b1ab,#4fa4a3,#459599,#3b8690,#337b88,#2a6f80,#236478,#1d5970,#18506a,#154b67,#134764,#134461,#11405e,#0f3b5a,#0d3758,#0b385a,#0a395c,#0b3d60,#1b5171,#7c827f,#8e9476)}
-.fin>img.solo-pc{background:linear-gradient(#353e4a,#424b58,#414d60,#374761,#304567,#33445f,#39465b,#444e5f,#414c5c)}
+.fin img.solo-pc{background:linear-gradient(#353e4a,#424b58,#414d60,#374761,#304567,#33445f,#39465b,#444e5f,#414c5c)}
 .fin>img.solo-cel{background:linear-gradient(#0e253f,#192d49,#323e54,#545864,#44526a,#2f4466,#2d3d55,#4b5362,#475160)}
 /* fin */
